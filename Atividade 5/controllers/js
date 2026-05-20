@@ -1,0 +1,39 @@
+const homeView = require("../views/home");
+const listaView = require("../views/lista");
+
+// Array em memória
+let feedbacks = [];
+
+// Página inicial
+exports.paginaInicial = (req, res) => {
+  res.send(homeView());
+};
+
+// Enviar feedback
+exports.enviarFeedback = (req, res) => {
+  const { nome, comentario } = req.body;
+
+  const novoFeedback = {
+    id: Date.now(),
+    nome,
+    comentario
+  };
+
+  feedbacks.push(novoFeedback);
+
+  res.redirect("/feedbacks/lista");
+};
+
+// Listar feedbacks
+exports.listarFeedbacks = (req, res) => {
+  res.send(listaView(feedbacks));
+};
+
+// Remover feedback
+exports.removerFeedback = (req, res) => {
+  const { id } = req.body;
+
+  feedbacks = feedbacks.filter(feedback => feedback.id != id);
+
+  res.redirect("/feedbacks/lista");
+};
